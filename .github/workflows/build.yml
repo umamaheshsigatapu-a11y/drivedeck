@@ -1,0 +1,15 @@
+name: apk
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o *.zip
+      - run: sudo apt-get update && sudo apt-get install -y apktool apksigner zipalign aapt dalvik-exchange default-jdk-headless
+      - run: curl -fLo j.jar https://raw.githubusercontent.com/Sable/android-platforms/master/android-30/android.jar
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriveDeck
+          path: out/*.apk
